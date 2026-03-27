@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>IBWR – Generator PDF (offline)</title>
+
+
+
+    <!-- Styl -->
+
+    <link rel="stylesheet" href="style.css">
+
+
+
+    <!-- html2pdf.js (jeśli chcesz offline → pobierz do /lib/) -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+
+
+</head>
+
+<body>
+
+
+
+    <!-- PANEL FORMULARZA -->
+
+    <div class="panel">
+
+        <h2>Generator IBWR – Dane wejściowe</h2>
+
+
+
+        <div class="form-grid">
+
+
+
+            <label for="kierownik">Kierownik:</label>
+
+            <select id="kierownik" required></select>
+
+
+
+            <label for="brygadzista">Brygadzista:</label>
+
+            <select id="brygadzista" required></select>
+
+
+
+            <label for="telefon">Telefon brygadzisty:</label>
+
+            <input id="telefon" type="text" readonly>
+
+
+
+            <label>Pracownicy brygadzisty:</label>
+
+            <div id="lista_pracownikow" class="checklist"></div>
+
+
+
+            <label for="inwestycja">Nazwa inwestycji:</label>
+
+            <input id="inwestycja" type="text" required placeholder="np. Modernizacja zabytkowych obiektów...">
+
+
+
+            <label for="ulica">Ulica inwestycji:</label>
+
+            <input id="ulica" type="text" required placeholder="np. Warszawa, ul. Grochowska 272">
+
+
+
+            <label for="General">Generalny Wykonawca</label>
+
+            <input id="General" type="text" required placeholder="Dokładna lokalizacja">
+
+
+
+            <label for="data1">Data rozpoczęcia:</label>
+
+            <input id="data1" type="date" required>
+
+
+
+            <label for="data2">Data zakończenia:</label>
+
+            <input id="data2" type="date">
+
+
+
+            <label for="datadzien">Data dzisiejsza:</label>
+
+            <input id="datadzien" type="text" readonly value="">
+
+        </div>
+
+
+
+        <div class="actions">
+
+            <button id="btnGenerate">GENERUJ PDF</button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- UKRYTY KONTENER PDF -->
+
+    <div id="pdfDoc" class="pdf-root" aria-hidden="true"></div>
+
+    <div id="pdfDoc1" class="pdf-hidden"></div>
+
+    <!-- LOGIKA -->
+
+    <script src="script.js"></script>
+
+
+
+</body>
+
+</html>

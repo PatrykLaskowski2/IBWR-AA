@@ -1,0 +1,403 @@
+ /* Ogólne */
+
+:root {
+
+  --header-gray: #e6e6e6;
+
+  --border: #000;
+
+  --cell-padding: 8px;
+
+  --font: "Arial", "Helvetica", sans-serif;
+
+}
+
+
+
+html, body {
+
+  margin: 0;
+
+  padding: 0;
+
+  font-family: var(--font);
+
+  background: #f2f2f2;
+
+  color: #111;
+
+}
+
+
+
+.panel {
+
+  width: clamp(320px, 90vw, 980px);
+
+  margin: 24px auto;
+
+  background: #fff;
+
+  padding: 20px 24px;
+
+  border-radius: 6px;
+
+  box-shadow: 0 0 12px rgba(0,0,0,0.12);
+
+}
+
+
+
+.panel h2 {
+
+  margin: 0 0 12px;
+
+  text-align: center;
+
+}
+
+
+
+.form-grid {
+
+  display: grid;
+
+  grid-template-columns: 240px 1fr;
+
+  gap: 10px 16px;
+
+  align-items: center;
+
+}
+
+
+
+.form-grid label {
+
+  font-weight: 600;
+
+}
+
+
+
+.form-grid input, .form-grid select {
+
+  padding: 7px 10px;
+
+  border: 1px solid #ccc;
+
+  border-radius: 4px;
+
+}
+
+
+
+.checklist {
+
+  border: 1px solid #ccc;
+
+  min-height: 120px;
+
+  max-height: 190px;
+
+  overflow: auto;
+
+  padding: 8px 10px;
+
+  background: #fafafa;
+
+}
+
+
+
+.actions {
+
+  margin-top: 14px;
+
+  text-align: center;
+
+}
+
+
+
+.actions button {
+
+  background: #1464c4;
+
+  color: #fff;
+
+  border: none;
+
+  border-radius: 4px;
+
+  padding: 12px 18px;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+}
+
+
+
+.actions button:hover {
+
+  background: #0e4f9f;
+
+}
+
+
+
+/* PDF root */
+
+.pdf-root {
+
+  /* ukryty kontener – HTML generowany do PDF */
+
+  width: 210mm;
+
+  min-height: 297mm;
+
+  margin: 0 auto 24px;
+
+  background: #fff;
+
+  color: #111;
+
+  padding: 12mm 16mm;
+
+  box-sizing: border-box;
+
+}
+
+
+
+/* Nagłówek dokumentu */
+
+.pdf-title {
+
+  text-align: center;
+
+  font-size: 20px;
+
+  font-weight: 700;
+
+  margin-bottom: 10px;
+
+}
+
+
+
+/* Tabele w stylu LaTeX */
+
+.table {
+
+  width: 100%;
+
+  border-collapse: collapse;
+
+  table-layout: fixed;          /* stałe szerokości */
+
+  margin: 10px 0 18px;
+
+}
+
+
+
+.table th, .table td {
+
+  border: 1px solid var(--border);
+
+  padding: var(--cell-padding);
+
+  text-align: center;
+
+  vertical-align: middle;
+
+}
+
+
+
+/* Większe odstępy – jak \arraystretch{1.8} */
+
+.table tr > * {
+
+  padding-top: 10px;
+
+  padding-bottom: 10px;
+
+}
+
+
+
+/* Szary nagłówek z powiększoną wysokością (+10mm) */
+
+.table thead th, .table .thead th, .table .row-header th {
+
+  background: var(--header-gray);
+
+  font-weight: 700;
+
+  position: relative;
+
+}
+
+
+
+.thead-boost th::before, .row-header th::before {
+
+  content: "";
+
+  display: block;
+
+  width: 0;
+
+}
+
+
+
+/* Rotacja nagłówków pionowych (tabela ryzyka) */
+
+.rotate {
+
+  writing-mode: vertical-rl;   /* pionowo */
+
+  /*transform: rotate(90deg);*/
+
+  white-space: nowrap;
+
+}
+
+
+
+/* Blok tekstowy z akapitami */
+
+.block {
+
+  margin: 8px 0 14px;
+
+  line-height: 1.35;
+
+}
+
+
+
+/* Utrzymaj wiersze/sekcje razem (jak longtable page-break fixes) */
+
+.avoid-break {
+
+  page-break-inside: avoid;
+
+  break-inside: avoid;
+
+}
+
+
+
+/* Obrazy/piktogramy */
+
+.piktogram {
+
+  width: 12mm;      /* zbliżone do ~0.47in */
+
+  height: auto;
+
+  display: block;
+
+  margin: 0 auto;
+
+}
+
+
+
+.pdf-hidden {
+
+    position: absolute;
+
+    top: -9999px;
+
+    left: -9999px;
+
+}
+
+
+
+/* Sekcyjne nagłówki w PDF */
+
+.section-title {
+
+  font-weight: 700;
+
+  margin: 14px 0 6px;
+
+}
+
+
+
+.img-10cm {
+
+    height: 100mm;   /* 10 cm = 100 mm */
+
+    width: auto;
+
+    display: block;
+
+    margin: 0 auto 10px auto;
+
+}
+
+.img-4cm {
+
+    height: 50mm;  
+
+    width: auto;
+
+    display: block;
+
+    margin: auto;
+
+}
+
+
+
+/* Drobne cytaty/uwagi */
+
+.note {
+
+  font-style: italic;
+
+  color: #444;
+
+  margin: 6px 0 10px;
+
+}
+
+
+
+/* Podpisy pod tabelą/wytyczne */
+
+.small {
+
+  font-size: 12px;
+
+  color: #333;
+
+}
+
+
+
+/* Dziel strony sensownie */
+
+@media print {
+
+  .pdf-root {
+
+    padding: 10mm 12mm;
+
+  }
+
+  .table, .block, .section {
+    text-align: justify;
+    page-break-inside: avoid;
+  }
+}
